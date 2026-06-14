@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sentinel — Supervisory Command</title>
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <svg class="mark" viewBox="0 0 40 40" aria-hidden="true">
+      <circle cx="20" cy="20" r="17" fill="none" stroke="var(--line-2)" stroke-width="1.5"/>
+      <circle cx="20" cy="20" r="11" fill="none" stroke="var(--line)" stroke-width="1.5"/>
+      <circle cx="20" cy="20" r="3" fill="var(--accent)"/>
+    </svg>
+    <div><h1>Sentinel</h1><div class="sub">Supervisory Command</div></div>
+  </div>
+  <div class="tabs" role="tablist">
+    <button id="tab-watch" class="active" role="tab">Watchlist</button>
+    <button id="tab-run" role="tab">Agent Runner</button>
+  </div>
+  <div class="spacer"></div>
+  <div class="tallies" id="tallies"></div>
+  <div class="sched">
+    <label class="scanmeta" for="intervalSel" style="cursor:pointer">Scan every
+      <select class="iv" id="intervalSel" aria-label="Scan interval">
+        <option value="60">1 min</option><option value="300">5 min</option>
+        <option value="900">15 min</option><option value="3600" selected>1 hour</option>
+        <option value="21600">6 hours</option>
+      </select>
+    </label>
+    <div class="scanmeta"><span>Next scan</span><b id="countdown">--:--</b></div>
+    <svg class="ring" viewBox="0 0 46 46">
+      <circle class="track" cx="23" cy="23" r="19" fill="none" stroke-width="4"/>
+      <circle class="prog" id="ring" cx="23" cy="23" r="19" fill="none" stroke-width="4"
+              stroke-linecap="round" stroke-dasharray="119.4" stroke-dashoffset="0"/>
+    </svg>
+  </div>
+  <button class="btn" id="rescan">Re-scan now</button>
+</header>
+
+<main>
+  <!-- ============ WATCHLIST VIEW ============ -->
+  <div id="view-watchlist" class="view grid2">
+    <section class="card">
+      <h2>Prioritised watchlist <span class="meta" id="wmeta"></span></h2>
+      <div class="rows" id="rows"></div>
+    </section>
+    <div class="rail">
+      <section class="card ask">
+        <h2>Ask the evidence</h2>
+        <div class="body">
+          <div class="askrow">
+            <input id="q" placeholder="e.g. Why is this institution flagged?" autocomplete="off">
+            <button class="btn" id="askBtn">Ask</button>
+          </div>
+          <div class="suggest" id="suggest"></div>
+          <div class="answer" id="answer">
+            <div class="txt" id="answerTxt"></div>
+            <details class="sources" id="sourcesWrap"><summary>Sources</summary><div id="sources"></div></details>
+          </div>
+        </div>
+      </section>
+      <section class="card detail">
+        <h2>Institution detail</h2>
+        <div class="body" id="detail">
+          <div class="empty">Select an institution to see its reasoning, evidence and brief.</div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- ============ AGENT RUNNER VIEW ============ -->
+  <div id="view-runner" class="view" hidden>
+    <section class="card">
+      <h2>Agent Runner <span class="meta">select an institution and run the multi-agent pipeline</span></h2>
+      <div class="runctrl">
+        <label for="entSel">Institution</label>
+        <select class="ent" id="entSel"></select>
+        <button class="btn" id="runBtn">Run agents</button>
+        <span class="runhint">5 specialist agents run in sequence, then the orchestrator correlates.</span>
+      </div>
+      <div class="flow" id="flow"></div>
+    </section>
+    <div class="timeline" id="timeline"></div>
+  </div>
+</main>
+
+<div class="flash" id="flash"></div>
+
+<script type="module" src="assets/js/app.js"></script>
+</body>
+</html>
